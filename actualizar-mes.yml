@@ -1,0 +1,38 @@
+name: Generar efemérides del mes
+
+on:
+  schedule:
+    # Día 1 de cada mes, 09:00 hora de Chile continental (12:00 UTC aprox.)
+    - cron: '0 12 1 * *'
+  workflow_dispatch: {}  # también se puede correr manualmente desde la pestaña "Actions"
+
+jobs:
+  generar-borrador:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Generar borrador del mes
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: node scripts/generar-mes.mjs
+
+      - name: Abrir Pull Request para revisión
+        uses: peter-evans/create-pull-request@v6
+        with:
+          commit-message: "Borrador automático de efemérides del mes"
+          title: "📅 Revisar efemérides del mes (generado automáticamente)"
+          body: |
+            Este Pull Request fue generado automáticamente por la tarea mensual.
+
+            ⚠️ Contiene datos generados por IA sin verificación humana (marcados como "sin revisar" en la página).
+            Revisa cada entrada en `data.json`, corrige lo que corresponda, y luego **aprueba y fusiona (merge)** este PR para publicarlo en la página.
+          branch: borrador-efemerides-mes
+          delete-branch: true
