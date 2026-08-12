@@ -1,0 +1,21 @@
+{
+  "8": [
+    {"day":1, "year":1981, "cat":"intl", "type":"evento", "title":"Nace MTV", "desc":"El canal de música por cable MTV comienza a transmitir en Estados Unidos, cambiando para siempre la forma de promocionar canciones."},
+    {"day":4, "year":1901, "cat":"intl", "type":"nacimiento", "title":"Louis Armstrong", "desc":"Nace en Nueva Orleans el trompetista y cantante que redefinió el jazz del siglo XX."},
+    {"day":4, "year":1964, "cat":"intl", "type":"lanzamiento", "title":"The Kinks — \"You Really Got Me\"", "desc":"El sencillo con el riff distorsionado de Dave Davies se convierte en su primer número uno y sienta las bases del hard rock."},
+    {"day":5, "year":1967, "cat":"intl", "type":"lanzamiento", "title":"Pink Floyd — The Piper at the Gates of Dawn", "desc":"La banda británica publica su álbum debut, pieza clave del rock psicodélico."},
+    {"day":9, "year":1963, "cat":"intl", "type":"nacimiento", "title":"Whitney Houston", "desc":"Nace en Newark la cantante que se convertiría en una de las voces más influyentes del pop y el R&B."},
+    {"day":15, "year":1969, "cat":"intl", "type":"evento", "title":"Comienza Woodstock", "desc":"Se inaugura el festival en una granja de Bethel, Nueva York, símbolo de toda una generación."},
+    {"day":16, "year":1977, "cat":"intl", "type":"fallecimiento", "title":"Elvis Presley", "desc":"Muere en Memphis a los 42 años el llamado \"Rey del Rock and Roll\"."},
+    {"day":29, "year":1958, "cat":"intl", "type":"nacimiento", "title":"Michael Jackson", "desc":"Nace en Gary, Indiana, quien sería conocido mundialmente como el \"Rey del Pop\"."},
+
+    {"day":2, "year":1942, "cat":"latam", "type":"nacimiento", "title":"Juan Formell", "desc":"Nace en La Habana el bajista, compositor y director de Los Van Van, banda fundamental de la timba cubana."},
+    {"day":4, "year":1939, "cat":"latam", "type":"nacimiento", "title":"\"Piper\" Pimienta Díaz", "desc":"Nace en Puerto Tejada, Colombia, uno de los soneros más queridos de la salsa colombiana."},
+    {"day":6, "year":2005, "cat":"latam", "type":"fallecimiento", "title":"Ibrahim Ferrer", "desc":"Muere en La Habana el sonero cubano, voz emblemática del Buena Vista Social Club y ganador de un Grammy."},
+    {"day":8, "year":2012, "cat":"latam", "type":"fallecimiento", "title":"Jairo Varela", "desc":"Muere en Cali el fundador y director del Grupo Niche, uno de los compositores más importantes de la salsa colombiana."},
+
+    {"day":15, "year":null, "cat":"cl", "type":"evento", "title":"Día del Rock Chileno", "desc":"Se celebra cada año en honor a las bandas y músicos que forjaron el rock nacional, con conciertos y actividades en distintas regiones del país."},
+    {"day":29, "year":1892, "cat":"cl", "type":"nacimiento", "title":"Adolfo Allende Sarón", "desc":"Nace en Santiago el compositor y crítico musical, hermano del también compositor Pedro Humberto Allende."},
+    {"day":31, "year":1911, "cat":"cl", "type":"nacimiento", "title":"Ramón Vinay", "desc":"Nace en Chillán el tenor chileno que llegó a cantar en los principales escenarios líricos del mundo, incluido el Metropolitan Opera de Nueva York."}
+  ]
+}

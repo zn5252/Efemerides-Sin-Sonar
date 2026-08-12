@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Efemérides Musicales</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#14181F;
+    --panel:#1B1F27;
+    --panel-2:#20242D;
+    --paper:#EDE4CF;
+    --muted:#9B9078;
+    --amber:#E3A857;
+    --teal:#4F9088;
+    --coral:#C1584B;
+    --line:rgba(237,228,207,0.12);
+    --line-strong:rgba(237,228,207,0.22);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--ink);
+    color:var(--paper);
+    font-family:'Inter',sans-serif;
+    min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{
+    max-width:880px;
+    margin:0 auto;
+    padding:48px 24px 80px;
+  }
+
+  /* ---------- Header ---------- */
+  header{
+    margin-bottom:36px;
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    letter-spacing:0.22em;
+    text-transform:uppercase;
+    color:var(--amber);
+    display:flex;
+    align-items:center;
+    gap:8px;
+    margin-bottom:14px;
+  }
+  .eyebrow .dot{
+    width:6px;height:6px;border-radius:50%;
+    background:var(--amber);
+    box-shadow:0 0 0 3px rgba(227,168,87,0.18);
+    animation:pulse 2.4s infinite ease-in-out;
+  }
+  @keyframes pulse{
+    0%,100%{opacity:1;}
+    50%{opacity:0.35;}
+  }
+  h1{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    font-size:clamp(34px,5vw,52px);
+    line-height:1.02;
+    margin:0 0 10px;
+    letter-spacing:-0.01em;
+  }
+  h1 em{
+    font-style:italic;
+    font-weight:500;
+    color:var(--amber);
+  }
+  .sub{
+    font-size:15px;
+    color:var(--muted);
+    max-width:52ch;
+    line-height:1.55;
+  }
+
+  /* ---------- Today strip ---------- */
+  .today-strip{
+    margin-top:26px;
+    padding:14px 18px;
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:10px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    flex-wrap:wrap;
+  }
+  .today-strip .label{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--muted);
+  }
+  .today-strip .val{
+    font-family:'Fraunces',serif;
+    font-size:19px;
+    font-weight:500;
+    margin-top:2px;
+  }
+
+  /* ---------- Month dial ---------- */
+  .month-dial{
+    margin-top:34px;
+    display:flex;
+    gap:8px;
+    overflow-x:auto;
+    padding-bottom:6px;
+    scrollbar-width:thin;
+  }
+  .month-dial::-webkit-scrollbar{height:4px;}
+  .month-dial::-webkit-scrollbar-thumb{background:var(--line-strong);border-radius:4px;}
+  .month-btn{
+    flex:0 0 auto;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    color:var(--muted);
+    background:transparent;
+    border:1px solid var(--line);
+    border-radius:999px;
+    padding:8px 14px;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    gap:7px;
+    transition:border-color .15s, color .15s, background .15s;
+    white-space:nowrap;
+  }
+  .month-btn .n{opacity:0.55;}
+  .month-btn:hover{border-color:var(--line-strong); color:var(--paper);}
+  .month-btn.active{
+    background:var(--amber);
+    border-color:var(--amber);
+    color:var(--ink);
+    font-weight:600;
+  }
+  .month-btn.active .n{opacity:0.6;}
+  .month-btn.has-data:not(.active)::after{
+    content:'';
+    width:4px;height:4px;border-radius:50%;
+    background:var(--teal);
+    margin-left:2px;
+  }
+
+  /* ---------- Category tabs ---------- */
+  .cat-row{
+    margin-top:18px;
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+  }
+  .cat-btn{
+    font-family:'Inter',sans-serif;
+    font-size:13px;
+    font-weight:500;
+    color:var(--muted);
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-left:3px solid var(--line);
+    border-radius:8px;
+    padding:10px 16px;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    gap:9px;
+    transition:all .15s;
+  }
+  .cat-btn .count{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    color:var(--muted);
+    background:rgba(255,255,255,0.05);
+    padding:1px 7px;
+    border-radius:20px;
+  }
+  .cat-btn.active{
+    color:var(--paper);
+    background:var(--panel-2);
+    border-color:var(--line-strong);
+  }
+  .cat-btn[data-cat="intl"].active{border-left-color:var(--amber);}
+  .cat-btn[data-cat="latam"].active{border-left-color:var(--teal);}
+  .cat-btn[data-cat="cl"].active{border-left-color:var(--coral);}
+  .cat-btn[data-cat="all"].active{border-left-color:var(--paper);}
+
+  /* ---------- List ---------- */
+  .list{
+    margin-top:30px;
+  }
+  .day-group{
+    display:flex;
+    gap:18px;
+    padding:20px 0;
+    border-top:1px solid var(--line);
+  }
+  .day-group:last-child{border-bottom:1px solid var(--line);}
+  .day-num{
+    flex:0 0 52px;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:28px;
+    font-weight:600;
+    color:var(--muted);
+    line-height:1;
+    padding-top:2px;
+  }
+  .entries{flex:1; display:flex; flex-direction:column; gap:16px;}
+  .entry{display:flex; gap:12px; align-items:flex-start;}
+  .tag-dot{
+    flex:0 0 9px; width:9px; height:9px; border-radius:50%;
+    margin-top:6px;
+  }
+  .tag-dot.intl{background:var(--amber);}
+  .tag-dot.latam{background:var(--teal);}
+  .tag-dot.cl{background:var(--coral);}
+  .entry-body{flex:1;}
+  .entry-top{
+    display:flex; align-items:baseline; gap:8px; flex-wrap:wrap;
+  }
+  .entry-title{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    font-size:17px;
+  }
+  .entry-year{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    color:var(--muted);
+  }
+  .entry-type{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:10px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--muted);
+    border:1px solid var(--line);
+    border-radius:4px;
+    padding:1px 6px;
+  }
+  .entry-desc{
+    margin-top:4px;
+    font-size:14px;
+    line-height:1.55;
+    color:var(--muted);
+    max-width:64ch;
+  }
+
+  /* ---------- Empty state ---------- */
+  .empty{
+    margin-top:30px;
+    padding:40px 24px;
+    text-align:center;
+    border:1px dashed var(--line-strong);
+    border-radius:12px;
+  }
+  .empty .big{
+    font-family:'Fraunces',serif;
+    font-style:italic;
+    font-size:20px;
+    color:var(--paper);
+    margin-bottom:8px;
+  }
+  .empty p{
+    color:var(--muted);
+    font-size:14px;
+    max-width:44ch;
+    margin:0 auto;
+    line-height:1.6;
+  }
+
+  /* ---------- Add entry ---------- */
+  .add-row{
+    margin-top:34px;
+    display:flex;
+    justify-content:center;
+  }
+  .add-btn{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    letter-spacing:0.08em;
+    color:var(--ink);
+    background:var(--paper);
+    border:none;
+    border-radius:999px;
+    padding:11px 20px;
+    cursor:pointer;
+    transition:transform .12s, opacity .12s;
+  }
+  .add-btn:hover{opacity:0.88;}
+  .add-btn:active{transform:scale(0.97);}
+
+  .panel-form{
+    margin-top:18px;
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:22px;
+    display:none;
+  }
+  .panel-form.open{display:block;}
+  .panel-form h3{
+    font-family:'Fraunces',serif;
+    font-weight:500;
+    font-size:18px;
+    margin:0 0 16px;
+  }
+  .form-row{display:flex; gap:12px; margin-bottom:12px; flex-wrap:wrap;}
+  .form-field{flex:1; min-width:140px; display:flex; flex-direction:column; gap:6px;}
+  .form-field label{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:10px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--muted);
+  }
+  .form-field input, .form-field select, .form-field textarea{
+    background:var(--panel-2);
+    border:1px solid var(--line-strong);
+    border-radius:6px;
+    padding:9px 10px;
+    color:var(--paper);
+    font-family:'Inter',sans-serif;
+    font-size:13px;
+  }
+  .form-field textarea{resize:vertical; min-height:56px;}
+  .form-actions{display:flex; gap:10px; margin-top:6px;}
+  .btn-primary, .btn-ghost{
+    font-family:'Inter',sans-serif;
+    font-size:13px;
+    font-weight:500;
+    border-radius:7px;
+    padding:9px 16px;
+    cursor:pointer;
+    border:1px solid transparent;
+  }
+  .btn-primary{background:var(--amber); color:var(--ink);}
+  .btn-ghost{background:transparent; color:var(--muted); border-color:var(--line-strong);}
+
+  footer{
+    margin-top:50px;
+    padding-top:20px;
+    border-top:1px solid var(--line);
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    color:var(--muted);
+    line-height:1.7;
+  }
+
+  @media (max-width:520px){
+    .day-num{font-size:22px; flex-basis:38px;}
+    .wrap{padding:32px 16px 60px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="eyebrow"><span class="dot"></span>Archivo sonoro · edición Chile</div>
+    <h1>Efemérides<br><em>musicales</em></h1>
+    <p class="sub">Nacimientos, fallecimientos, lanzamientos y hitos de la historia de la música — internacional, latinoamericana y chilena — organizados por mes.</p>
+
+    <div class="today-strip">
+      <div>
+        <div class="label">Hoy</div>
+        <div class="val" id="todayVal">—</div>
+      </div>
+      <div>
+        <div class="label" style="text-align:right">Entradas este mes</div>
+        <div class="val" id="todayCount" style="text-align:right">0</div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="month-dial" id="monthDial"></nav>
+
+  <div class="cat-row" id="catRow">
+    <button class="cat-btn active" data-cat="all">Todas <span class="count" id="cnt-all">0</span></button>
+    <button class="cat-btn" data-cat="intl">Internacional <span class="count" id="cnt-intl">0</span></button>
+    <button class="cat-btn" data-cat="latam">Latinoamérica <span class="count" id="cnt-latam">0</span></button>
+    <button class="cat-btn" data-cat="cl">Chile <span class="count" id="cnt-cl">0</span></button>
+  </div>
+
+  <div class="list" id="list"></div>
+
+  <footer>
+    Archivo de efemérides musicales · internacional, latinoamericana y chilena.<br>
+    Base inicial cargada: agosto. Los demás meses se agregan progresivamente.
+  </footer>
+
+</div>
+
+<script>
+const MONTHS = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+const CAT_LABEL = {intl:'Internacional', latam:'Latinoamérica', cl:'Chile'};
+
+// ---- Los datos viven en data.json (así la automatización mensual solo toca ese archivo) ----
+let BUILTIN = {};
+
+const TYPE_ICON = {nacimiento:'●', fallecimiento:'✕', lanzamiento:'▶', evento:'◆'};
+
+let selectedMonth = new Date().getMonth() + 1;
+let selectedCat = 'all';
+
+function entriesForMonth(month){
+  return BUILTIN[month] || [];
+}
+
+function renderMonthDial(){
+  const dial = document.getElementById('monthDial');
+  dial.innerHTML = '';
+  MONTHS.forEach((name, i) => {
+    const m = i + 1;
+    const btn = document.createElement('button');
+    btn.className = 'month-btn' + (m === selectedMonth ? ' active' : '') + (entriesForMonth(m).length ? ' has-data' : '');
+    btn.innerHTML = `<span class="n">${String(m).padStart(2,'0')}</span> ${name.slice(0,3)}`;
+    btn.onclick = () => { selectedMonth = m; render(); };
+    dial.appendChild(btn);
+  });
+}
+
+function render(){
+  renderMonthDial();
+
+  const all = entriesForMonth(selectedMonth).sort((a,b) => a.day - b.day);
+  const filtered = selectedCat === 'all' ? all : all.filter(e => e.cat === selectedCat);
+
+  document.getElementById('cnt-all').textContent = all.length;
+  document.getElementById('cnt-intl').textContent = all.filter(e=>e.cat==='intl').length;
+  document.getElementById('cnt-latam').textContent = all.filter(e=>e.cat==='latam').length;
+  document.getElementById('cnt-cl').textContent = all.filter(e=>e.cat==='cl').length;
+  document.getElementById('todayCount').textContent = all.length;
+
+  document.querySelectorAll('.cat-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.cat === selectedCat);
+  });
+
+  const list = document.getElementById('list');
+  list.innerHTML = '';
+
+  if(filtered.length === 0){
+    const empty = document.createElement('div');
+    empty.className = 'empty';
+    empty.innerHTML = `<div class="big">Todavía no hay nada aquí</div>
+      <p>No hay efemérides cargadas para ${MONTHS[selectedMonth-1]}${selectedCat!=='all' ? ' en ' + CAT_LABEL[selectedCat] : ''}. Puedes agregar una manualmente, o pedirle a Claude que complete este mes.</p>`;
+    list.appendChild(empty);
+    return;
+  }
+
+  const byDay = {};
+  filtered.forEach(e => {
+    if(!byDay[e.day]) byDay[e.day] = [];
+    byDay[e.day].push(e);
+  });
+
+  Object.keys(byDay).sort((a,b) => a-b).forEach(day => {
+    const group = document.createElement('div');
+    group.className = 'day-group';
+    const dayNum = document.createElement('div');
+    dayNum.className = 'day-num';
+    dayNum.textContent = String(day).padStart(2,'0');
+    group.appendChild(dayNum);
+
+    const entriesWrap = document.createElement('div');
+    entriesWrap.className = 'entries';
+    byDay[day].forEach(e => {
+      const row = document.createElement('div');
+      row.className = 'entry';
+      row.innerHTML = `
+        <div class="tag-dot ${e.cat}"></div>
+        <div class="entry-body">
+          <div class="entry-top">
+            <span class="entry-title">${e.title}</span>
+            ${e.year ? `<span class="entry-year">${e.year}</span>` : ''}
+            <span class="entry-type">${TYPE_ICON[e.type] || ''} ${e.type}</span>
+            ${e.revisar ? '<span class="entry-type" style="color:var(--coral);border-color:var(--coral);">sin revisar</span>' : ''}
+          </div>
+          <div class="entry-desc">${e.desc}</div>
+        </div>`;
+      entriesWrap.appendChild(row);
+    });
+    group.appendChild(entriesWrap);
+    list.appendChild(group);
+  });
+}
+
+document.getElementById('catRow').addEventListener('click', (ev) => {
+  const btn = ev.target.closest('.cat-btn');
+  if(!btn) return;
+  selectedCat = btn.dataset.cat;
+  render();
+});
+
+async function init(){
+  const today = new Date();
+  const opts = {day:'numeric', month:'long', year:'numeric'};
+  document.getElementById('todayVal').textContent = today.toLocaleDateString('es-CL', opts);
+  try{
+    const res = await fetch('data.json');
+    BUILTIN = await res.json();
+  }catch(e){
+    console.error('No se pudo cargar data.json', e);
+    BUILTIN = {};
+  }
+  render();
+}
+init();
+</script>
+</body>
+</html>
